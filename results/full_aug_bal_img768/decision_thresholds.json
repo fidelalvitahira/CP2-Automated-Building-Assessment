@@ -1,0 +1,36 @@
+{
+ "crack_decision": "tuned",
+ "selected_model": "unet",
+ "crack_t_used": 0.4,
+ "tuned": {
+  "unet": {
+   "t": 0.4,
+   "val_IoU_crack_at_t": 0.5699810618216616,
+   "val_precision_at_t": 0.7412461885714501,
+   "val_recall_at_t": 0.7115590167628633,
+   "val_IoU_crack_argmax": 0.5651339346869816,
+   "val_precision_argmax": 0.7777446658579067,
+   "val_recall_argmax": 0.6739802429630252
+  },
+  "unetplusplus": {
+   "t": 0.45,
+   "val_IoU_crack_at_t": 0.5681149746612132,
+   "val_precision_at_t": 0.7617057086918098,
+   "val_recall_at_t": 0.6909111588528796,
+   "val_IoU_crack_argmax": 0.5670775110513868,
+   "val_precision_argmax": 0.7774366569514818,
+   "val_recall_argmax": 0.6769798057424659
+  }
+ },
+ "note": "t chosen on the validation split (CRACK500 + CODEBRIM val) to maximise crack IoU; never on test.",
+ "postprocess": {
+  "used": {
+   "min_component_px": 16,
+   "min_component_frac": 2e-05
+  },
+  "best_on_validation": {
+   "min_component_px": 16,
+   "min_component_frac": 2e-05
+  }
+ }
+}

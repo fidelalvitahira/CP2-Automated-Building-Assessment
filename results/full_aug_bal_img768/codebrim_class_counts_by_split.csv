@@ -1,0 +1,4 @@
+split,crack,spalling,corrosion_staining
+test,63,57,57
+train,503,449,459
+val,63,57,57

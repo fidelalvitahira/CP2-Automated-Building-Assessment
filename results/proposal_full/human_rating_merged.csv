@@ -1,0 +1,61 @@
+id,image,source,rater_1,rater_2,rater_3,image_now,BCI_literature,BCI_equal,n_defect_types,consensus
+IMG_001,cache\codebrim\images\image_0000228.jpg,CODEBRIM,6,4,6,cache\codebrim\images\image_0000228.jpg,4.0,4.0,1,5.333333333333333
+IMG_002,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160222_165951_1921_1.jpg,CRACK500,4,3,5,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160222_165951_1921_1.jpg,1.0,1.0,1,4.0
+IMG_003,cache\codebrim\images\image_0000750.jpg,CODEBRIM,6,3,4,cache\codebrim\images\image_0000750.jpg,7.0,7.0,0,4.333333333333333
+IMG_004,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160307_163627_1921_721.jpg,CRACK500,7,5,4,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160307_163627_1921_721.jpg,6.0,6.0,1,5.333333333333333
+IMG_005,cache\codebrim\images\image_0000125.jpg,CODEBRIM,6,2,4,cache\codebrim\images\image_0000125.jpg,2.1111111111,2.0,2,4.0
+IMG_006,cache\codebrim\images\image_0000338.jpg,CODEBRIM,5,2,3,cache\codebrim\images\image_0000338.jpg,4.4722222222,4.5,2,3.3333333333333335
+IMG_007,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160329_104100_1281_361.jpg,CRACK500,6,2,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160329_104100_1281_361.jpg,0.0,0.0,1,4.666666666666667
+IMG_008,cache\codebrim\images\image_0000393.jpg,CODEBRIM,6,2,6,cache\codebrim\images\image_0000393.jpg,6.0,6.0,1,4.666666666666667
+IMG_009,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160329_101514_641_721.jpg,CRACK500,6,1,4,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160329_101514_641_721.jpg,2.0,2.0,1,3.6666666666666665
+IMG_010,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160308_155537_1_721.jpg,CRACK500,4,2,5,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160308_155537_1_721.jpg,1.0,1.0,1,3.6666666666666665
+IMG_011,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160329_104111_1921_721.jpg,CRACK500,5,3,5,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160329_104111_1921_721.jpg,1.0,1.0,1,4.333333333333333
+IMG_012,cache\codebrim\images\image_0000625.jpg,CODEBRIM,6,3,4,cache\codebrim\images\image_0000625.jpg,1.1007194245,1.5,2,4.333333333333333
+IMG_013,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160307_164301_1_361.jpg,CRACK500,6,6,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160307_164301_1_361.jpg,4.0,4.0,1,6.0
+IMG_014,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160328_154356_1281_361.jpg,CRACK500,5,2,5,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160328_154356_1281_361.jpg,2.0,2.0,1,4.0
+IMG_015,cache\codebrim\images\image_0000757.jpg,CODEBRIM,2,0,3,cache\codebrim\images\image_0000757.jpg,1.0,1.0,1,1.6666666666666667
+IMG_016,cache\codebrim\images\image_0001290.jpg,CODEBRIM,6,5,6,cache\codebrim\images\image_0001290.jpg,5.0,5.0,1,5.666666666666667
+IMG_017,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160225_114514_1_641.jpg,CRACK500,5,0,5,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160225_114514_1_641.jpg,0.0,0.0,1,3.3333333333333335
+IMG_018,cache\codebrim\images\image_0001398.jpg,CODEBRIM,6,4,5,cache\codebrim\images\image_0001398.jpg,2.0,2.0,1,5.0
+IMG_019,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160308_072927_1281_1081.jpg,CRACK500,4,6,5,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160308_072927_1281_1081.jpg,2.0,2.0,1,5.0
+IMG_020,cache\codebrim\images\image_0000332.jpg,CODEBRIM,6,2,6,cache\codebrim\images\image_0000332.jpg,1.4676258993,2.0,2,4.666666666666667
+IMG_021,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160329_104038_1_361.jpg,CRACK500,4,0,4,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160329_104038_1_361.jpg,0.0,0.0,1,2.6666666666666665
+IMG_022,cache\codebrim\images\image_0000261.jpg,CODEBRIM,5,2,6,cache\codebrim\images\image_0000261.jpg,3.0,3.0,1,4.333333333333333
+IMG_023,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160303_092806_641_721.jpg,CRACK500,5,5,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160303_092806_641_721.jpg,3.0,3.0,1,5.333333333333333
+IMG_024,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160329_103626_641_361.jpg,CRACK500,7,0,5,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160329_103626_641_361.jpg,3.0,3.0,1,4.0
+IMG_025,cache\codebrim\images\image_0001251.jpg,CODEBRIM,1,0,3,cache\codebrim\images\image_0001251.jpg,0.0,0.0,1,1.3333333333333333
+IMG_026,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160222_163940_641_361.jpg,CRACK500,3,0,5,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160222_163940_641_361.jpg,0.0,0.0,1,2.6666666666666665
+IMG_027,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160306_103830_641_361.jpg,CRACK500,5,4,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160306_103830_641_361.jpg,5.0,5.0,1,5.0
+IMG_028,cache\codebrim\images\image_0000903.jpg,CODEBRIM,6,2,3,cache\codebrim\images\image_0000903.jpg,7.0,7.0,0,3.6666666666666665
+IMG_029,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160222_165951_1281_361.jpg,CRACK500,5,4,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160222_165951_1281_361.jpg,2.0,2.0,1,5.0
+IMG_030,cache\codebrim\images\image_0001404.jpg,CODEBRIM,7,5,6,cache\codebrim\images\image_0001404.jpg,4.5833333333,4.5,2,6.0
+IMG_031,cache\codebrim\images\image_0001459.jpg,CODEBRIM,5,0,3,cache\codebrim\images\image_0001459.jpg,3.0344827586,2.5,2,2.6666666666666665
+IMG_032,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160329_094512_1281_721.jpg,CRACK500,4,1,5,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160329_094512_1281_721.jpg,0.0,0.0,1,3.3333333333333335
+IMG_033,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160308_155516_641_361.jpg,CRACK500,6,2,5,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160308_155516_641_361.jpg,3.0,3.0,1,4.333333333333333
+IMG_034,cache\codebrim\images\image_0001402.jpg,CODEBRIM,4,0,4,cache\codebrim\images\image_0001402.jpg,3.0344827586,2.5,2,2.6666666666666665
+IMG_035,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160308_072921_1281_1081.jpg,CRACK500,6,3,5,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160308_072921_1281_1081.jpg,4.0,4.0,1,4.666666666666667
+IMG_036,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160328_154454_1_361.jpg,CRACK500,5,3,5,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160328_154454_1_361.jpg,1.0,1.0,1,4.333333333333333
+IMG_037,cache\codebrim\images\image_0000153.jpg,CODEBRIM,7,5,7,cache\codebrim\images\image_0000153.jpg,0.0,0.0,1,6.333333333333333
+IMG_038,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160222_081839_1281_1.jpg,CRACK500,4,4,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160222_081839_1281_1.jpg,5.0,5.0,1,4.666666666666667
+IMG_039,cache\codebrim\images\image_0000340.jpg,CODEBRIM,7,3,3,cache\codebrim\images\image_0000340.jpg,0.0,0.0,1,4.333333333333333
+IMG_040,cache\codebrim\images\image_0001338.jpg,CODEBRIM,3,0,4,cache\codebrim\images\image_0001338.jpg,2.4183673469,2.3333333333,3,2.3333333333333335
+IMG_041,cache\codebrim\images\image_0000480.jpg,CODEBRIM,6,4,6,cache\codebrim\images\image_0000480.jpg,6.0,6.0,1,5.333333333333333
+IMG_042,cache\codebrim\images\image_0001240.jpg,CODEBRIM,6,3,6,cache\codebrim\images\image_0001240.jpg,5.7397959184,5.6666666667,3,5.0
+IMG_043,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160316_144241_641_1.jpg,CRACK500,6,3,5,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160316_144241_641_1.jpg,7.0,7.0,0,4.666666666666667
+IMG_044,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160330_163725_1281_1081.jpg,CRACK500,6,3,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160330_163725_1281_1081.jpg,4.0,4.0,1,5.0
+IMG_045,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160308_155836_1921_361.jpg,CRACK500,6,6,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160308_155836_1921_361.jpg,7.0,7.0,0,6.0
+IMG_046,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160308_072921_641_361.jpg,CRACK500,5,3,5,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160308_072921_641_361.jpg,0.0,0.0,1,4.333333333333333
+IMG_047,cache\codebrim\images\image_0000716.jpg,CODEBRIM,4,0,4,cache\codebrim\images\image_0000716.jpg,4.2551020408,4.0,3,2.6666666666666665
+IMG_048,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160307_163552_641_721.jpg,CRACK500,6,4,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160307_163552_641_721.jpg,4.0,4.0,1,5.333333333333333
+IMG_049,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160222_164141_641_1081.jpg,CRACK500,6,4,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160222_164141_641_1081.jpg,7.0,7.0,0,5.333333333333333
+IMG_050,cache\codebrim\images\image_0000390.jpg,CODEBRIM,6,3,6,cache\codebrim\images\image_0000390.jpg,5.0,5.0,1,5.0
+IMG_051,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160303_092806_1281_361.jpg,CRACK500,5,3,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160303_092806_1281_361.jpg,4.0,4.0,1,4.666666666666667
+IMG_052,cache\codebrim\images\image_0000260.jpg,CODEBRIM,6,4,6,cache\codebrim\images\image_0000260.jpg,7.0,7.0,0,5.333333333333333
+IMG_053,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160329_104120_1921_1.jpg,CRACK500,5,3,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160329_104120_1921_1.jpg,3.0,3.0,1,4.666666666666667
+IMG_054,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160307_163641_1_721.jpg,CRACK500,6,4,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160307_163641_1_721.jpg,5.0,5.0,1,5.333333333333333
+IMG_055,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160310_114425_641_721.jpg,CRACK500,6,4,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160310_114425_641_721.jpg,6.0,6.0,1,5.333333333333333
+IMG_056,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160307_144842_1281_721.jpg,CRACK500,5,2,5,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160307_144842_1281_721.jpg,3.0,3.0,1,4.0
+IMG_057,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160330_160938_1281_721.jpg,CRACK500,6,4,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160330_160938_1281_721.jpg,6.0,6.0,1,5.333333333333333
+IMG_058,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160329_115529_1_721.jpg,CRACK500,5,2,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160329_115529_1_721.jpg,0.0,0.0,1,4.333333333333333
+IMG_059,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160308_074330_1921_361.jpg,CRACK500,5,2,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160308_074330_1921_361.jpg,3.0,3.0,1,4.333333333333333
+IMG_060,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160306_103816_1921_361.jpg,CRACK500,6,3,6,data\CRACK500\pavement crack datasets\CRACK500\testcrop\20160306_103816_1921_361.jpg,5.0,5.0,1,5.0

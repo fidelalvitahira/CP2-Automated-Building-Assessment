@@ -1,0 +1,2005 @@
+{
+ "package_version": "2.0.0",
+ "run": "proposal_full",
+ "selected_model": "unet",
+ "selection": "highest validation mIoU",
+ "data_licence_note": "CODEBRIM: non-commercial research/education only, no redistribution; cite Mundt et al., CVPR 2019",
+ "config": {
+  "seed": 42,
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "img_size": 512,
+  "batch_size": 8,
+  "lr_max": 0.0005,
+  "lr_min": 1e-06,
+  "epochs": 30,
+  "early_stop_patience": 7,
+  "dice_weight": 0.5,
+  "encoder": "mobilenet_v2",
+  "encoder_weights": "imagenet",
+  "num_workers": 6,
+  "eval_workers": 2,
+  "cpu_threads": 8,
+  "io_threads": 16,
+  "sam_model_type": "vit_h",
+  "sam_fp16": true,
+  "tta": false,
+  "strong_aug": false,
+  "balanced_sampling": false,
+  "train_sdnet": false,
+  "train_wall": false,
+  "codebrim_crack_label": "sam",
+  "refine_epochs": 15,
+  "refine_dilate_px": 2,
+  "dark_win_frac": 0.12,
+  "dark_delta": 5,
+  "dark_margin_px": 2,
+  "dark_min_area": 30,
+  "sdnet_neg_ratio": 1.0,
+  "crack_decision": "argmax",
+  "crack_t_grid": [
+   0.05,
+   0.075,
+   0.1,
+   0.125,
+   0.15,
+   0.175,
+   0.2,
+   0.225,
+   0.25,
+   0.275,
+   0.3,
+   0.325,
+   0.35,
+   0.375,
+   0.4,
+   0.425,
+   0.45,
+   0.475,
+   0.5,
+   0.525,
+   0.55,
+   0.575,
+   0.6,
+   0.625,
+   0.65,
+   0.675,
+   0.7,
+   0.725,
+   0.75,
+   0.775,
+   0.8,
+   0.825,
+   0.85,
+   0.875,
+   0.9,
+   0.925,
+   0.95
+  ],
+  "tune_postprocess": false,
+  "postprocess_grid": [
+   0,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "crack_loss": "none",
+  "crack_loss_weight": 0.5,
+  "tversky_alpha": 0.3,
+  "tversky_beta": 0.7,
+  "sdnet_topk": [
+   16,
+   64,
+   256
+  ],
+  "sdnet_calib_n": 1000,
+  "infer_batch": 16,
+  "channels_last": false,
+  "compile": false,
+  "prefetch_factor": 4,
+  "sam_max_side": 1024,
+  "cache_max_side": 1024,
+  "min_component_frac": 2e-05,
+  "min_component_px": 16,
+  "ignore_index": 255,
+  "excluded_as_ignore": true,
+  "codebrim_split": [
+   0.8,
+   0.1,
+   0.1
+  ],
+  "sdnet_n_per_class": 25,
+  "sdnet_supp_n": 1000,
+  "timing_n": 50,
+  "bootstrap_epochs": 10,
+  "sdnet_train_per_class": 1000,
+  "wall_train_max": 1500,
+  "wall_test_frac": 0.15,
+  "sdnet_test_frac": 0.2,
+  "n_boot": 1000,
+  "ci": 0.95,
+  "crack_tolerance_px": 2,
+  "threshold_boot": 200,
+  "human_sheet_n": 60
+ },
+ "hardware": {
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "os": "Windows 11",
+  "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "python": "3.14.11",
+  "torch": "2.11.0+cu128",
+  "smp": "0.6.0",
+  "albumentations": "2.0.8"
+ },
+ "dataset_sizes": {
+  "CRACK500": {
+   "test": 1124,
+   "train": 1896,
+   "val": 348
+  },
+  "CODEBRIM": {
+   "test": 105,
+   "train": 842,
+   "val": 105
+  },
+  "SDNET2018 patches": {
+   "test": 11112,
+   "train": 44980
+  },
+  "Wall photos": {
+   "test": 92,
+   "train": 434
+  }
+ },
+ "crack_decision": {
+  "crack_decision": "argmax",
+  "selected_model": "unet",
+  "crack_t_used": null,
+  "tuned": {
+   "unet": {
+    "t": 0.475,
+    "val_IoU_crack_at_t": 0.5791783460845814,
+    "val_precision_at_t": 0.7625393283767743,
+    "val_recall_at_t": 0.7066258311564286,
+    "val_IoU_crack_argmax": 0.5780681912980487,
+    "val_precision_argmax": 0.7700449926114212,
+    "val_recall_argmax": 0.6986780947385114
+   },
+   "unetplusplus": {
+    "t": 0.5,
+    "val_IoU_crack_at_t": 0.5819239554688483,
+    "val_precision_at_t": 0.7636878613967073,
+    "val_recall_at_t": 0.7097221570772776,
+    "val_IoU_crack_argmax": 0.5807579166126284,
+    "val_precision_argmax": 0.7612170941808026,
+    "val_recall_argmax": 0.7101253112200016
+   }
+  },
+  "note": "t chosen on the validation split (CRACK500 + CODEBRIM val) to maximise crack IoU; never on test.",
+  "postprocess": {
+   "used": {
+    "min_component_px": 16,
+    "min_component_frac": 2e-05
+   },
+   "best_on_validation": {
+    "min_component_px": 16,
+    "min_component_frac": 2e-05
+   }
+  }
+ },
+ "codebrim_crack_label": "sam",
+ "codebrim_crack_refinement": null,
+ "crack_label_vs_hand_corrected": null,
+ "segmentation_test": [
+  {
+   "model": "unet",
+   "test_set": "CRACK500",
+   "reference": "manual masks",
+   "decision": "argmax",
+   "crack_t": NaN,
+   "n_images": 1124,
+   "mIoU_defects": 0.5829112858217829,
+   "mIoU_defects_excl_crack": NaN,
+   "mDice_defects": 0.7365053127650918,
+   "mPrecision_defects": 0.7167642422463726,
+   "mRecall_defects": 0.7573645953635015,
+   "tol_F1": 0.8049516164963888
+  },
+  {
+   "model": "unet",
+   "test_set": "CODEBRIM",
+   "reference": "SAM pseudo-masks from manual boxes",
+   "decision": "argmax",
+   "crack_t": NaN,
+   "n_images": 105,
+   "mIoU_defects": 0.4386349867774557,
+   "mIoU_defects_excl_crack": 0.5919813584610636,
+   "mDice_defects": 0.5726840312373646,
+   "mPrecision_defects": 0.6546787423396957,
+   "mRecall_defects": 0.5327247770066826,
+   "tol_F1": 0.26030705349540467
+  },
+  {
+   "model": "unet",
+   "test_set": "Combined",
+   "reference": "manual (CRACK500) + SAM pseudo (CODEBRIM)",
+   "decision": "argmax",
+   "crack_t": NaN,
+   "n_images": 1229,
+   "mIoU_defects": 0.5765064093426965,
+   "mIoU_defects_excl_crack": 0.5911220701527949,
+   "mDice_defects": 0.7303505726126737,
+   "mPrecision_defects": 0.7466898063168483,
+   "mRecall_defects": 0.7150689848775752,
+   "tol_F1": 0.773224487655921
+  },
+  {
+   "model": "unet",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "reference": "manual (CRACK500 crack) + SAM pseudo (CODEBRIM spalling/corrosion only)",
+   "decision": "argmax",
+   "crack_t": NaN,
+   "n_images": 1229,
+   "mIoU_defects": 0.6137990340731267,
+   "mIoU_defects_excl_crack": 0.6292429081987987,
+   "mDice_defects": 0.7602916022079064,
+   "mPrecision_defects": 0.793558835575355,
+   "mRecall_defects": 0.7331237984011768,
+   "tol_F1": 0.8049516164963888
+  },
+  {
+   "model": "unet",
+   "test_set": "CRACK500",
+   "reference": "manual masks",
+   "decision": "tuned",
+   "crack_t": 0.475,
+   "n_images": 1124,
+   "mIoU_defects": 0.5835848543552612,
+   "mIoU_defects_excl_crack": NaN,
+   "mDice_defects": 0.7370427328226263,
+   "mPrecision_defects": 0.7094036691451662,
+   "mRecall_defects": 0.7669227982618093,
+   "tol_F1": 0.805365210291458
+  },
+  {
+   "model": "unet",
+   "test_set": "CODEBRIM",
+   "reference": "SAM pseudo-masks from manual boxes",
+   "decision": "tuned",
+   "crack_t": 0.475,
+   "n_images": 105,
+   "mIoU_defects": 0.44078281819643905,
+   "mIoU_defects_excl_crack": 0.5920396524040816,
+   "mDice_defects": 0.5759903579718155,
+   "mPrecision_defects": 0.6547964091331305,
+   "mRecall_defects": 0.5359217661779266,
+   "tol_F1": 0.2698925466184696
+  },
+  {
+   "model": "unet",
+   "test_set": "Combined",
+   "reference": "manual (CRACK500) + SAM pseudo (CODEBRIM)",
+   "decision": "tuned",
+   "crack_t": 0.475,
+   "n_images": 1229,
+   "mIoU_defects": 0.5769349184018487,
+   "mIoU_defects_excl_crack": 0.591180362787193,
+   "mDice_defects": 0.7307085262576485,
+   "mPrecision_defects": 0.7442001922012835,
+   "mRecall_defects": 0.7183320997646904,
+   "tol_F1": 0.7740449125987345
+  },
+  {
+   "model": "unet",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "reference": "manual (CRACK500 crack) + SAM pseudo (CODEBRIM spalling/corrosion only)",
+   "decision": "tuned",
+   "crack_t": 0.475,
+   "n_images": 1229,
+   "mIoU_defects": 0.6138087697877381,
+   "mIoU_defects_excl_crack": 0.6289207275039767,
+   "mDice_defects": 0.7603041115765458,
+   "mPrecision_defects": 0.7910783659645393,
+   "mRecall_defects": 0.7360493613815043,
+   "tol_F1": 0.805365210291458
+  },
+  {
+   "model": "unetplusplus",
+   "test_set": "CRACK500",
+   "reference": "manual masks",
+   "decision": "argmax",
+   "crack_t": NaN,
+   "n_images": 1124,
+   "mIoU_defects": 0.5872222953708662,
+   "mIoU_defects_excl_crack": NaN,
+   "mDice_defects": 0.7399370549210403,
+   "mPrecision_defects": 0.717025585955653,
+   "mRecall_defects": 0.7643610573367717,
+   "tol_F1": 0.8082840728278077
+  },
+  {
+   "model": "unetplusplus",
+   "test_set": "CODEBRIM",
+   "reference": "SAM pseudo-masks from manual boxes",
+   "decision": "argmax",
+   "crack_t": NaN,
+   "n_images": 105,
+   "mIoU_defects": 0.38994652580005823,
+   "mIoU_defects_excl_crack": 0.5096996963359448,
+   "mDice_defects": 0.536693029500109,
+   "mPrecision_defects": 0.6482388243455681,
+   "mRecall_defects": 0.46265698532462435,
+   "tol_F1": 0.29019671922565177
+  },
+  {
+   "model": "unetplusplus",
+   "test_set": "Combined",
+   "reference": "manual (CRACK500) + SAM pseudo (CODEBRIM)",
+   "decision": "argmax",
+   "crack_t": NaN,
+   "n_images": 1229,
+   "mIoU_defects": 0.523179364700665,
+   "mIoU_defects_excl_crack": 0.5095858579167575,
+   "mDice_defects": 0.6861071952480984,
+   "mPrecision_defects": 0.7521028140862186,
+   "mRecall_defects": 0.6360503490310997,
+   "tol_F1": 0.7756504421750229
+  },
+  {
+   "model": "unetplusplus",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "reference": "manual (CRACK500 crack) + SAM pseudo (CODEBRIM spalling/corrosion only)",
+   "decision": "argmax",
+   "crack_t": NaN,
+   "n_images": 1229,
+   "mIoU_defects": 0.554023140913632,
+   "mIoU_defects_excl_crack": 0.5374235636850149,
+   "mDice_defects": 0.7126342384431622,
+   "mPrecision_defects": 0.7967028823475154,
+   "mRecall_defects": 0.655314671043001,
+   "tol_F1": 0.8082840728278077
+  },
+  {
+   "model": "unetplusplus",
+   "test_set": "CRACK500",
+   "reference": "manual masks",
+   "decision": "tuned",
+   "crack_t": 0.5,
+   "n_images": 1124,
+   "mIoU_defects": 0.5872109166158234,
+   "mIoU_defects_excl_crack": NaN,
+   "mDice_defects": 0.7399280214980463,
+   "mPrecision_defects": 0.717031379853325,
+   "mRecall_defects": 0.7643351946570375,
+   "tol_F1": 0.8082864919295321
+  },
+  {
+   "model": "unetplusplus",
+   "test_set": "CODEBRIM",
+   "reference": "SAM pseudo-masks from manual boxes",
+   "decision": "tuned",
+   "crack_t": 0.5,
+   "n_images": 105,
+   "mIoU_defects": 0.38999054191491567,
+   "mIoU_defects_excl_crack": 0.5101027806163129,
+   "mDice_defects": 0.5366021685199865,
+   "mPrecision_defects": 0.6494660702911522,
+   "mRecall_defects": 0.46237014439293483,
+   "tol_F1": 0.2888143867010456
+  },
+  {
+   "model": "unetplusplus",
+   "test_set": "Combined",
+   "reference": "manual (CRACK500) + SAM pseudo (CODEBRIM)",
+   "decision": "tuned",
+   "crack_t": 0.5,
+   "n_images": 1229,
+   "mIoU_defects": 0.5234915083447392,
+   "mIoU_defects_excl_crack": 0.5099863807681607,
+   "mDice_defects": 0.686392115293895,
+   "mPrecision_defects": 0.752230386648344,
+   "mRecall_defects": 0.6363828471821594,
+   "tol_F1": 0.7757663709002652
+  },
+  {
+   "model": "unetplusplus",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "reference": "manual (CRACK500 crack) + SAM pseudo (CODEBRIM spalling/corrosion only)",
+   "decision": "tuned",
+   "crack_t": 0.5,
+   "n_images": 1229,
+   "mIoU_defects": 0.5538643443482045,
+   "mIoU_defects_excl_crack": 0.5371910582143953,
+   "mDice_defects": 0.7124979883336812,
+   "mPrecision_defects": 0.7967610375028441,
+   "mRecall_defects": 0.6550885086863371,
+   "tol_F1": 0.8082864919295321
+  }
+ ],
+ "segmentation_ci": [
+  {
+   "metric": "mIoU_defects",
+   "estimate": 0.5829112858217829,
+   "ci_low": 0.5723623125904379,
+   "ci_high": 0.5933457155507381,
+   "n_images": 1124,
+   "model": "unet",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mDice_defects",
+   "estimate": 0.7365053127650918,
+   "ci_low": 0.7280285313467599,
+   "ci_high": 0.7447796291171099,
+   "n_images": 1124,
+   "model": "unet",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_crack",
+   "estimate": 0.5829112858217829,
+   "ci_low": 0.5723623125904379,
+   "ci_high": 0.5933457155507381,
+   "n_images": 1124,
+   "model": "unet",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_spalling",
+   "estimate": NaN,
+   "ci_low": NaN,
+   "ci_high": NaN,
+   "n_images": 1124,
+   "model": "unet",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_corrosion_staining",
+   "estimate": NaN,
+   "ci_low": NaN,
+   "ci_high": NaN,
+   "n_images": 1124,
+   "model": "unet",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_crack",
+   "estimate": 0.7365053127650918,
+   "ci_low": 0.7280285313467599,
+   "ci_high": 0.7447796291171099,
+   "n_images": 1124,
+   "model": "unet",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_spalling",
+   "estimate": NaN,
+   "ci_low": NaN,
+   "ci_high": NaN,
+   "n_images": 1124,
+   "model": "unet",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_corrosion_staining",
+   "estimate": NaN,
+   "ci_low": NaN,
+   "ci_high": NaN,
+   "n_images": 1124,
+   "model": "unet",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mIoU_defects_excl_crack",
+   "estimate": NaN,
+   "ci_low": NaN,
+   "ci_high": NaN,
+   "n_images": 1124,
+   "model": "unet",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mIoU_defects",
+   "estimate": 0.4386349867774557,
+   "ci_low": 0.24181528224363116,
+   "ci_high": 0.5119404665590291,
+   "n_images": 105,
+   "model": "unet",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mDice_defects",
+   "estimate": 0.5726840312373646,
+   "ci_low": 0.35570046299588837,
+   "ci_high": 0.6376255463317881,
+   "n_images": 105,
+   "model": "unet",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_crack",
+   "estimate": 0.13194224341023975,
+   "ci_low": 0.07556124334085687,
+   "ci_high": 0.20482812204702963,
+   "n_images": 105,
+   "model": "unet",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_spalling",
+   "estimate": 0.5419799615261747,
+   "ci_low": 0.41813381297291846,
+   "ci_high": 0.6441609271061451,
+   "n_images": 105,
+   "model": "unet",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_corrosion_staining",
+   "estimate": 0.6419827553959526,
+   "ci_low": 0.07636513174361059,
+   "ci_high": 0.8104809658384037,
+   "n_images": 105,
+   "model": "unet",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_crack",
+   "estimate": 0.23312539871775256,
+   "ci_low": 0.1405056997286662,
+   "ci_high": 0.34001218238766423,
+   "n_images": 105,
+   "model": "unet",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_spalling",
+   "estimate": 0.7029662836730382,
+   "ci_low": 0.5896957999591057,
+   "ci_high": 0.7835740601828014,
+   "n_images": 105,
+   "model": "unet",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_corrosion_staining",
+   "estimate": 0.7819604113213028,
+   "ci_low": 0.14189447296940436,
+   "ci_high": 0.8953211669471286,
+   "n_images": 105,
+   "model": "unet",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mIoU_defects_excl_crack",
+   "estimate": 0.5919813584610636,
+   "ci_low": 0.3023013730524782,
+   "ci_high": 0.6881442728525948,
+   "n_images": 105,
+   "model": "unet",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mIoU_defects",
+   "estimate": 0.5765064093426965,
+   "ci_low": 0.3840548084033278,
+   "ci_high": 0.6444219246504139,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mDice_defects",
+   "estimate": 0.7303505726126737,
+   "ci_low": 0.5106643854919773,
+   "ci_high": 0.7786725705789302,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_crack",
+   "estimate": 0.5472750877224993,
+   "ci_low": 0.5257806246876147,
+   "ci_high": 0.5672469892016467,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_spalling",
+   "estimate": 0.5419410040108481,
+   "ci_low": 0.41232558628878924,
+   "ci_high": 0.6408390915478356,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_corrosion_staining",
+   "estimate": 0.6403031362947418,
+   "ci_low": 0.07083698956668369,
+   "ci_high": 0.8009472140031734,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_crack",
+   "estimate": 0.7074050271539718,
+   "ci_low": 0.6891955704974922,
+   "ci_high": 0.7238769550488122,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_spalling",
+   "estimate": 0.7029335138000329,
+   "ci_low": 0.5838957183766309,
+   "ci_high": 0.7811114344685918,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_corrosion_staining",
+   "estimate": 0.7807131768840163,
+   "ci_low": 0.132301300351739,
+   "ci_high": 0.8894732805714816,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mIoU_defects_excl_crack",
+   "estimate": 0.5911220701527949,
+   "ci_low": 0.30491314648920426,
+   "ci_high": 0.6880564137451568,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mIoU_defects",
+   "estimate": 0.6137990340731267,
+   "ci_low": 0.4188008474455949,
+   "ci_high": 0.6784568188248289,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mDice_defects",
+   "estimate": 0.7602916022079064,
+   "ci_low": 0.5420624611042933,
+   "ci_high": 0.8047323852062681,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_crack",
+   "estimate": 0.5829112858217829,
+   "ci_low": 0.5718181898989113,
+   "ci_high": 0.5937536775232076,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_spalling",
+   "estimate": 0.60593818722195,
+   "ci_low": 0.5065413827904177,
+   "ci_high": 0.6821555737391902,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_corrosion_staining",
+   "estimate": 0.6525476291756475,
+   "ci_low": 0.07403510261557152,
+   "ci_high": 0.822683752271497,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_crack",
+   "estimate": 0.7365053127650918,
+   "ci_low": 0.7275882078135124,
+   "ci_high": 0.7451009348252742,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_spalling",
+   "estimate": 0.7546220546260737,
+   "ci_low": 0.6724559532206943,
+   "ci_high": 0.811049326134485,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_corrosion_staining",
+   "estimate": 0.7897474392325535,
+   "ci_low": 0.13786263655909275,
+   "ci_high": 0.902716941997804,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mIoU_defects_excl_crack",
+   "estimate": 0.6292429081987987,
+   "ci_low": 0.33764479876199377,
+   "ci_high": 0.7257296197501125,
+   "n_images": 1229,
+   "model": "unet",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mIoU_defects",
+   "estimate": 0.5872222953708662,
+   "ci_low": 0.5766688183165126,
+   "ci_high": 0.5973710502786373,
+   "n_images": 1124,
+   "model": "unetplusplus",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mDice_defects",
+   "estimate": 0.7399370549210403,
+   "ci_low": 0.7315027881525588,
+   "ci_high": 0.7479427527700124,
+   "n_images": 1124,
+   "model": "unetplusplus",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_crack",
+   "estimate": 0.5872222953708662,
+   "ci_low": 0.5766688183165126,
+   "ci_high": 0.5973710502786373,
+   "n_images": 1124,
+   "model": "unetplusplus",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_spalling",
+   "estimate": NaN,
+   "ci_low": NaN,
+   "ci_high": NaN,
+   "n_images": 1124,
+   "model": "unetplusplus",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_corrosion_staining",
+   "estimate": NaN,
+   "ci_low": NaN,
+   "ci_high": NaN,
+   "n_images": 1124,
+   "model": "unetplusplus",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_crack",
+   "estimate": 0.7399370549210403,
+   "ci_low": 0.7315027881525588,
+   "ci_high": 0.7479427527700124,
+   "n_images": 1124,
+   "model": "unetplusplus",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_spalling",
+   "estimate": NaN,
+   "ci_low": NaN,
+   "ci_high": NaN,
+   "n_images": 1124,
+   "model": "unetplusplus",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_corrosion_staining",
+   "estimate": NaN,
+   "ci_low": NaN,
+   "ci_high": NaN,
+   "n_images": 1124,
+   "model": "unetplusplus",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mIoU_defects_excl_crack",
+   "estimate": NaN,
+   "ci_low": NaN,
+   "ci_high": NaN,
+   "n_images": 1124,
+   "model": "unetplusplus",
+   "test_set": "CRACK500",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mIoU_defects",
+   "estimate": 0.38994652580005823,
+   "ci_low": 0.2242032201055788,
+   "ci_high": 0.4460456266931124,
+   "n_images": 105,
+   "model": "unetplusplus",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mDice_defects",
+   "estimate": 0.536693029500109,
+   "ci_low": 0.3421895319289924,
+   "ci_high": 0.5908528673179373,
+   "n_images": 105,
+   "model": "unetplusplus",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_crack",
+   "estimate": 0.15044018472828494,
+   "ci_low": 0.08881399457434978,
+   "ci_high": 0.21768263913682004,
+   "n_images": 105,
+   "model": "unetplusplus",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_spalling",
+   "estimate": 0.4690492642874563,
+   "ci_low": 0.3774119817712562,
+   "ci_high": 0.5470836781556154,
+   "n_images": 105,
+   "model": "unetplusplus",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_corrosion_staining",
+   "estimate": 0.5503501283844334,
+   "ci_low": 0.06524042667969161,
+   "ci_high": 0.6843425666052595,
+   "n_images": 105,
+   "model": "unetplusplus",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_crack",
+   "estimate": 0.26153499630024907,
+   "ci_low": 0.16313891615030254,
+   "ci_high": 0.357535916180798,
+   "n_images": 105,
+   "model": "unetplusplus",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_spalling",
+   "estimate": 0.6385752686312568,
+   "ci_low": 0.5480015807613048,
+   "ci_high": 0.7072451021077883,
+   "n_images": 105,
+   "model": "unetplusplus",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_corrosion_staining",
+   "estimate": 0.7099688235688211,
+   "ci_low": 0.12248953073267593,
+   "ci_high": 0.8125930905821057,
+   "n_images": 105,
+   "model": "unetplusplus",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mIoU_defects_excl_crack",
+   "estimate": 0.5096996963359448,
+   "ci_low": 0.26083924875523273,
+   "ci_high": 0.5826215324745764,
+   "n_images": 105,
+   "model": "unetplusplus",
+   "test_set": "CODEBRIM",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mIoU_defects",
+   "estimate": 0.523179364700665,
+   "ci_low": 0.363769318175026,
+   "ci_high": 0.5753098695139329,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mDice_defects",
+   "estimate": 0.6861071952480984,
+   "ci_low": 0.48239663700229407,
+   "ci_high": 0.7276466471471121,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_crack",
+   "estimate": 0.55036637826848,
+   "ci_low": 0.5297031522471707,
+   "ci_high": 0.5697484543239695,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_spalling",
+   "estimate": 0.4688867192148308,
+   "ci_low": 0.36894603458627745,
+   "ci_high": 0.5463291094250757,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_corrosion_staining",
+   "estimate": 0.5502849966186841,
+   "ci_low": 0.05669261461223175,
+   "ci_high": 0.6944291219251643,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_crack",
+   "estimate": 0.7099823447966594,
+   "ci_low": 0.692556789460253,
+   "ci_high": 0.7259105135871964,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_spalling",
+   "estimate": 0.6384246151608839,
+   "ci_low": 0.5390220240460725,
+   "ci_high": 0.7066142682501144,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_corrosion_staining",
+   "estimate": 0.7099146257867515,
+   "ci_low": 0.10730050269751865,
+   "ci_high": 0.8196614573246274,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mIoU_defects_excl_crack",
+   "estimate": 0.5095858579167575,
+   "ci_low": 0.26829262985632085,
+   "ci_high": 0.5851935698389926,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mIoU_defects",
+   "estimate": 0.554023140913632,
+   "ci_low": 0.3914616966512695,
+   "ci_high": 0.6032902838551846,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mDice_defects",
+   "estimate": 0.7126342384431622,
+   "ci_low": 0.5077360106928738,
+   "ci_high": 0.7504106033847604,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_crack",
+   "estimate": 0.5872222953708662,
+   "ci_low": 0.5764051277314026,
+   "ci_high": 0.5970786655242996,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_spalling",
+   "estimate": 0.5215043385068305,
+   "ci_low": 0.44448929748799265,
+   "ci_high": 0.5897997475684663,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "IoU_corrosion_staining",
+   "estimate": 0.5533427888631992,
+   "ci_low": 0.05686062815962267,
+   "ci_high": 0.6950269542089313,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_crack",
+   "estimate": 0.7399370549210403,
+   "ci_low": 0.7312906023747077,
+   "ci_high": 0.7477135325185077,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_spalling",
+   "estimate": 0.6855114708626108,
+   "ci_low": 0.6154275456700529,
+   "ci_high": 0.7419799215884205,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "Dice_corrosion_staining",
+   "estimate": 0.7124541895458355,
+   "ci_low": 0.10760154684001161,
+   "ci_high": 0.820077757966913,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  },
+  {
+   "metric": "mIoU_defects_excl_crack",
+   "estimate": 0.5374235636850149,
+   "ci_low": 0.29180151094324064,
+   "ci_high": 0.6108845521526044,
+   "n_images": 1229,
+   "model": "unetplusplus",
+   "test_set": "Combined (no CODEBRIM crack)",
+   "decision": "argmax"
+  }
+ ],
+ "paired_model_comparison": [
+  {
+   "test_set": "CRACK500",
+   "metric": "mIoU_defects",
+   "difference": -0.004311009549083367,
+   "ci_low": -0.007629077462649952,
+   "ci_high": -0.0012173629212055674,
+   "p_value": 0.004,
+   "significant": true
+  },
+  {
+   "test_set": "CRACK500",
+   "metric": "IoU_crack",
+   "difference": -0.004311009549083367,
+   "ci_low": -0.007629077462649952,
+   "ci_high": -0.0012173629212055674,
+   "p_value": 0.004,
+   "significant": true
+  },
+  {
+   "test_set": "CODEBRIM",
+   "metric": "mIoU_defects",
+   "difference": 0.048688460977397485,
+   "ci_low": -0.04651466420487466,
+   "ci_high": 0.11912687492033185,
+   "p_value": 0.572,
+   "significant": false
+  },
+  {
+   "test_set": "CODEBRIM",
+   "metric": "IoU_crack",
+   "difference": -0.01849794131804519,
+   "ci_low": -0.041993404278750424,
+   "ci_high": 0.004996127701398774,
+   "p_value": 0.142,
+   "significant": false
+  },
+  {
+   "test_set": "Combined",
+   "metric": "mIoU_defects",
+   "difference": 0.05332704464203153,
+   "ci_low": -0.04192033627371544,
+   "ci_high": 0.12098659211481609,
+   "p_value": 0.532,
+   "significant": false
+  },
+  {
+   "test_set": "Combined",
+   "metric": "IoU_crack",
+   "difference": -0.003091290545980674,
+   "ci_low": -0.007267513679171333,
+   "ci_high": 0.0009772437927848925,
+   "p_value": 0.138,
+   "significant": false
+  },
+  {
+   "test_set": "Combined (no CODEBRIM crack)",
+   "metric": "mIoU_defects",
+   "difference": 0.05977589315949472,
+   "ci_low": -0.03626867343444595,
+   "ci_high": 0.12935429400735549,
+   "p_value": 0.498,
+   "significant": false
+  },
+  {
+   "test_set": "Combined (no CODEBRIM crack)",
+   "metric": "IoU_crack",
+   "difference": -0.004311009549083367,
+   "ci_low": -0.007634544341211297,
+   "ci_high": -0.0010578616771839008,
+   "p_value": 0.012,
+   "significant": true
+  }
+ ],
+ "seed_variability": [
+  {
+   "test_set": "CODEBRIM",
+   "model": "unet",
+   "decision": "argmax",
+   "mIoU_defects": "0.419 \u00b1 0.018",
+   "mIoU_defects_excl_crack": "0.576 \u00b1 0.027",
+   "IoU_crack": "0.104 \u00b1 0.034",
+   "IoU_spalling": "0.552 \u00b1 0.031",
+   "IoU_corrosion_staining": "0.600 \u00b1 0.040",
+   "tol_F1": "0.211 \u00b1 0.063"
+  },
+  {
+   "test_set": "CODEBRIM",
+   "model": "unetplusplus",
+   "decision": "argmax",
+   "mIoU_defects": "0.419 \u00b1 0.026",
+   "mIoU_defects_excl_crack": "0.557 \u00b1 0.041",
+   "IoU_crack": "0.143 \u00b1 0.010",
+   "IoU_spalling": "0.508 \u00b1 0.035",
+   "IoU_corrosion_staining": "0.606 \u00b1 0.051",
+   "tol_F1": "0.277 \u00b1 0.016"
+  },
+  {
+   "test_set": "CRACK500",
+   "model": "unet",
+   "decision": "argmax",
+   "mIoU_defects": "0.582 \u00b1 0.003",
+   "mIoU_defects_excl_crack": "nan \u00b1 nan",
+   "IoU_crack": "0.582 \u00b1 0.003",
+   "IoU_spalling": "nan \u00b1 nan",
+   "IoU_corrosion_staining": "nan \u00b1 nan",
+   "tol_F1": "0.804 \u00b1 0.003"
+  },
+  {
+   "test_set": "CRACK500",
+   "model": "unetplusplus",
+   "decision": "argmax",
+   "mIoU_defects": "0.587 \u00b1 0.001",
+   "mIoU_defects_excl_crack": "nan \u00b1 nan",
+   "IoU_crack": "0.587 \u00b1 0.001",
+   "IoU_spalling": "nan \u00b1 nan",
+   "IoU_corrosion_staining": "nan \u00b1 nan",
+   "tol_F1": "0.807 \u00b1 0.001"
+  },
+  {
+   "test_set": "Combined",
+   "model": "unet",
+   "decision": "argmax",
+   "mIoU_defects": "0.566 \u00b1 0.017",
+   "mIoU_defects_excl_crack": "0.576 \u00b1 0.026",
+   "IoU_crack": "0.545 \u00b1 0.004",
+   "IoU_spalling": "0.552 \u00b1 0.031",
+   "IoU_corrosion_staining": "0.599 \u00b1 0.039",
+   "tol_F1": "0.771 \u00b1 0.005"
+  },
+  {
+   "test_set": "Combined",
+   "model": "unetplusplus",
+   "decision": "argmax",
+   "mIoU_defects": "0.554 \u00b1 0.027",
+   "mIoU_defects_excl_crack": "0.556 \u00b1 0.041",
+   "IoU_crack": "0.550 \u00b1 0.002",
+   "IoU_spalling": "0.508 \u00b1 0.035",
+   "IoU_corrosion_staining": "0.605 \u00b1 0.051",
+   "tol_F1": "0.775 \u00b1 0.002"
+  },
+  {
+   "test_set": "Combined (no CODEBRIM crack)",
+   "model": "unet",
+   "decision": "argmax",
+   "mIoU_defects": "0.603 \u00b1 0.021",
+   "mIoU_defects_excl_crack": "0.613 \u00b1 0.032",
+   "IoU_crack": "0.582 \u00b1 0.003",
+   "IoU_spalling": "0.613 \u00b1 0.038",
+   "IoU_corrosion_staining": "0.614 \u00b1 0.040",
+   "tol_F1": "0.804 \u00b1 0.003"
+  },
+  {
+   "test_set": "Combined (no CODEBRIM crack)",
+   "model": "unetplusplus",
+   "decision": "argmax",
+   "mIoU_defects": "0.590 \u00b1 0.031",
+   "mIoU_defects_excl_crack": "0.591 \u00b1 0.047",
+   "IoU_crack": "0.587 \u00b1 0.001",
+   "IoU_spalling": "0.568 \u00b1 0.041",
+   "IoU_corrosion_staining": "0.615 \u00b1 0.056",
+   "tol_F1": "0.807 \u00b1 0.001"
+  },
+  {
+   "test_set": "VALIDATION",
+   "model": "unet",
+   "decision": "argmax",
+   "mIoU_defects": "0.529 \u00b1 0.003",
+   "mIoU_defects_excl_crack": "0.502 \u00b1 0.007",
+   "IoU_crack": "0.582 \u00b1 0.004",
+   "IoU_spalling": "0.590 \u00b1 0.040",
+   "IoU_corrosion_staining": "0.413 \u00b1 0.035",
+   "tol_F1": "0.791 \u00b1 0.003"
+  },
+  {
+   "test_set": "VALIDATION",
+   "model": "unetplusplus",
+   "decision": "argmax",
+   "mIoU_defects": "0.526 \u00b1 0.004",
+   "mIoU_defects_excl_crack": "0.497 \u00b1 0.007",
+   "IoU_crack": "0.582 \u00b1 0.002",
+   "IoU_spalling": "0.555 \u00b1 0.021",
+   "IoU_corrosion_staining": "0.439 \u00b1 0.035",
+   "tol_F1": "0.791 \u00b1 0.002"
+  },
+  {
+   "test_set": "VALIDATION (no CODEBRIM crack)",
+   "model": "unet",
+   "decision": "argmax",
+   "mIoU_defects": "0.567 \u00b1 0.004",
+   "mIoU_defects_excl_crack": "0.515 \u00b1 0.008",
+   "IoU_crack": "0.673 \u00b1 0.003",
+   "IoU_spalling": "0.611 \u00b1 0.042",
+   "IoU_corrosion_staining": "0.419 \u00b1 0.037",
+   "tol_F1": "0.863 \u00b1 0.002"
+  },
+  {
+   "test_set": "VALIDATION (no CODEBRIM crack)",
+   "model": "unetplusplus",
+   "decision": "argmax",
+   "mIoU_defects": "0.565 \u00b1 0.002",
+   "mIoU_defects_excl_crack": "0.511 \u00b1 0.004",
+   "IoU_crack": "0.674 \u00b1 0.004",
+   "IoU_spalling": "0.577 \u00b1 0.023",
+   "IoU_corrosion_staining": "0.445 \u00b1 0.030",
+   "tol_F1": "0.864 \u00b1 0.004"
+  }
+ ],
+ "thresholds": {
+  "crack_width_norm": [
+   0.025839036095608295,
+   0.03651037133966397,
+   0.047566913668687726,
+   0.05992081817731276,
+   0.07333715483253866,
+   0.09316396955128055
+  ],
+  "crack_length_norm": [
+   0.253922425767605,
+   0.4983217212553231,
+   0.693935425170168,
+   0.9144092952953803,
+   1.0765382601144227,
+   1.3901506988263705
+  ],
+  "spalling_area_ratio": [
+   0.0012842814127604165,
+   0.006362370082310268,
+   0.02376398183233727,
+   0.0668879917689732,
+   0.1728366220678103,
+   0.3735238938104538
+  ],
+  "corrosion_area_ratio": [
+   0.0003309704008556547,
+   0.0008390517461867559,
+   0.0017909095400855655,
+   0.003875187465122768,
+   0.0082488287062872,
+   0.022528633238777268
+  ]
+ },
+ "threshold_stability": {
+  "n_boot": 200,
+  "mean_share_test_grade_changed": 0.039995931651749396,
+  "share_grade_changed_ci": [
+   0.01708706265256306,
+   0.08301464605370219
+  ],
+  "mean_abs_BCI_change": 0.04066459841299919
+ },
+ "weights_literature": {
+  "crack": 0.44897959183673464,
+  "spalling": 0.29081632653061223,
+  "corrosion_staining": 0.260204081632653
+ },
+ "external_sdnet": {
+  "test_pool": "fully external, all patches",
+  "cracked_annotated": 0,
+  "crack_IoU_mean": null,
+  "crack_Dice_mean": null,
+  "uncracked_false_positive_pixel_ratio_mean": 0.0024871826171875,
+  "uncracked_images_with_any_false_positive": 0.36,
+  "image_level": {
+   "n": 1000,
+   "accuracy": 0.683,
+   "accuracy_ci": [
+    0.655,
+    0.71105
+   ],
+   "precision": 0.7427055702917772,
+   "precision_ci": [
+    0.697932744250656,
+    0.7859125690187383
+   ],
+   "recall": 0.56,
+   "recall_ci": [
+    0.5172736866791746,
+    0.606266866089613
+   ],
+   "specificity": 0.806,
+   "specificity_ci": [
+    0.770912200998378,
+    0.8406409314199513
+   ],
+   "f1": 0.6385404789053591,
+   "f1_ci": [
+    0.6004461117850094,
+    0.6769975886126329
+   ],
+   "auc": 0.69248,
+   "auc_ci": [
+    0.6644154014456365,
+    0.718993823087416
+   ]
+  },
+  "image_level_by_surface": {
+   "deck": {
+    "n": 226,
+    "accuracy": 0.6769911504424779,
+    "accuracy_ci": [
+     0.619358407079646,
+     0.7434734513274337
+    ],
+    "precision": 0.8679245283018868,
+    "precision_ci": [
+     0.759155328798186,
+     0.9500595238095237
+    ],
+    "recall": 0.4107142857142857,
+    "recall_ci": [
+     0.3185462982948414,
+     0.5049413430420712
+    ],
+    "specificity": 0.9385964912280702,
+    "specificity_ci": [
+     0.887996261682243,
+     0.9778333333333333
+    ],
+    "f1": 0.5575757575757576,
+    "f1_ci": [
+     0.46145833333333336,
+     0.6515064935064936
+    ],
+    "auc": 0.6782189849624061,
+    "auc_ci": [
+     0.6237968270486778,
+     0.7337427526993769
+    ]
+   },
+   "pavement": {
+    "n": 408,
+    "accuracy": 0.7475490196078431,
+    "accuracy_ci": [
+     0.7082107843137255,
+     0.7917279411764706
+    ],
+    "precision": 0.6310679611650486,
+    "precision_ci": [
+     0.5727808599167822,
+     0.704177611638715
+    ],
+    "recall": 0.8280254777070064,
+    "recall_ci": [
+     0.7715083632019116,
+     0.881673231645994
+    ],
+    "specificity": 0.6972111553784861,
+    "specificity_ci": [
+     0.6432871198568874,
+     0.7582991803278689
+    ],
+    "f1": 0.7162534435261708,
+    "f1_ci": [
+     0.6665745856353591,
+     0.7704091729039901
+    ],
+    "auc": 0.803930773720405,
+    "auc_ci": [
+     0.7557663760928661,
+     0.8493797613877234
+    ]
+   },
+   "wall": {
+    "n": 366,
+    "accuracy": 0.6147540983606558,
+    "accuracy_ci": [
+     0.5681693989071038,
+     0.6640027322404372
+    ],
+    "precision": 0.8813559322033898,
+    "precision_ci": [
+     0.8259425951086957,
+     0.9346383766944515
+    ],
+    "recall": 0.45021645021645024,
+    "recall_ci": [
+     0.3866590909090909,
+     0.5108347534818123
+    ],
+    "specificity": 0.8962962962962963,
+    "specificity_ci": [
+     0.8386926397092231,
+     0.9481576797385621
+    ],
+    "f1": 0.5959885386819485,
+    "f1_ci": [
+     0.533711466504587,
+     0.6517446097783177
+    ],
+    "auc": 0.6849607182940516,
+    "auc_ci": [
+     0.6480693636526338,
+     0.7213198200540878
+    ]
+   }
+  },
+  "image_level_scores": {
+   "calibration_pool": "1000 balanced patches from training groups",
+   "report_pool": "1000 balanced patches from test groups",
+   "rules": {
+    "max_prob": {
+     "threshold": 0.005618866998702288,
+     "calibration_f1": 0.691970802919708
+    },
+    "top16_mean": {
+     "threshold": 0.005103792529553175,
+     "calibration_f1": 0.6930983847283406
+    },
+    "top64_mean": {
+     "threshold": 0.009215877391397953,
+     "calibration_f1": 0.6945126945126945
+    },
+    "top256_mean": {
+     "threshold": 0.009399669244885445,
+     "calibration_f1": 0.7043701799485861
+    },
+    "crack_pixel_ratio": {
+     "threshold": 0.0002593994140625,
+     "calibration_f1": 0.5724815724815725
+    },
+    "any_pixel": {
+     "threshold": null,
+     "calibration_f1": null
+    }
+   },
+   "best_by_auc": {
+    "rule": "top256_mean >= t",
+    "auc": 0.757776,
+    "f1": 0.7145299145299145,
+    "recall": 0.836,
+    "precision": 0.6238805970149254
+   }
+  }
+ },
+ "weight_sensitivity": {
+  "multi_defect_images": {
+   "n": 53,
+   "mean_abs_diff": 0.23666079974905654,
+   "max_abs_diff": 0.7985611510999999,
+   "spearman_rho": 0.972540334754616,
+   "share_rounded_grade_changes": 0.3018867924528302
+  },
+  "all_images": {
+   "n": 1229,
+   "mean_abs_diff": 0.010205876636859235,
+   "max_abs_diff": 0.7985611510999999,
+   "spearman_rho": 0.9989560794365369,
+   "share_rounded_grade_changes": 0.013018714401952807
+  },
+  "note": "With one defect type both BCIs equal that rating, so all-image figures are inflated by construction."
+ },
+ "monotonicity_synthetic": [
+  {
+   "test": "crack wider",
+   "severity_monotonic": true,
+   "rating_non_increasing": true,
+   "BCI_non_increasing": true
+  },
+  {
+   "test": "crack longer",
+   "severity_monotonic": true,
+   "rating_non_increasing": true,
+   "BCI_non_increasing": true
+  },
+  {
+   "test": "spalling larger",
+   "severity_monotonic": true,
+   "rating_non_increasing": true,
+   "BCI_non_increasing": true
+  },
+  {
+   "test": "corrosion larger",
+   "severity_monotonic": true,
+   "rating_non_increasing": true,
+   "BCI_non_increasing": true
+  }
+ ],
+ "monotonicity_real": [
+  {
+   "cls": "corrosion_staining",
+   "sequences": 46,
+   "severity_pass": 1.0,
+   "rating_pass": 1.0,
+   "BCI_pass": 1.0,
+   "BCI_failures": NaN,
+   "BCI_failures_explained_by_length_shrink": NaN,
+   "R_crack_pass": NaN
+  },
+  {
+   "cls": "crack",
+   "sequences": 1161,
+   "severity_pass": 0.9956933677863911,
+   "rating_pass": 0.9991386735572783,
+   "BCI_pass": 0.9509043927648578,
+   "BCI_failures": 57.0,
+   "BCI_failures_explained_by_length_shrink": 1.0,
+   "R_crack_pass": 0.9509043927648578
+  },
+  {
+   "cls": "spalling",
+   "sequences": 58,
+   "severity_pass": 1.0,
+   "rating_pass": 1.0,
+   "BCI_pass": 1.0,
+   "BCI_failures": NaN,
+   "BCI_failures_explained_by_length_shrink": NaN,
+   "R_crack_pass": NaN
+  }
+ ],
+ "inference_time": [
+  {
+   "model": "unet",
+   "params_M": 6.62938,
+   "model_ms_mean": 5.608233998063952,
+   "model_ms_std": 0.4947611585732381,
+   "pipeline_ms_mean": 24.206499997526407,
+   "pipeline_ms_std": 10.710695303507721,
+   "pipeline_fps": 41.31121806548601,
+   "hardware": "NVIDIA GeForce RTX 5080",
+   "input": "512x512 model input; pipeline at <=1024 px"
+  },
+  {
+   "model": "unetplusplus",
+   "params_M": 6.825156,
+   "model_ms_mean": 7.2659199964255095,
+   "model_ms_std": 0.9532887597300118,
+   "pipeline_ms_mean": 26.76785000017844,
+   "pipeline_ms_std": 11.886165402673381,
+   "pipeline_fps": 37.35824879448046,
+   "hardware": "NVIDIA GeForce RTX 5080",
+   "input": "512x512 model input; pipeline at <=1024 px"
+  }
+ ],
+ "human_agreement": {
+  "raters": [
+   "rater_1",
+   "rater_2",
+   "rater_3"
+  ],
+  "n_images": 60,
+  "BCI_literature_vs_humans": {
+   "n": 60,
+   "spearman_rho": 0.5063707147444815,
+   "spearman_rho_ci": [
+    0.2720283555116137,
+    0.6929589403907361
+   ],
+   "quadratic_kappa": 0.30942303408331473,
+   "quadratic_kappa_ci": [
+    0.1563089192145652,
+    0.4597538242298955
+   ],
+   "MAE": 1.8670832768438888,
+   "MAE_ci": [
+    1.547675748442889,
+    2.2509450332058476
+   ],
+   "exact_agreement": 0.13333333333333333,
+   "exact_agreement_ci": [
+    0.05,
+    0.21666666666666667
+   ],
+   "within_one": 0.35,
+   "within_one_ci": [
+    0.23333333333333334,
+    0.4666666666666667
+   ]
+  },
+  "BCI_equal_vs_humans": {
+   "n": 60,
+   "spearman_rho": 0.5315917627946442,
+   "spearman_rho_ci": [
+    0.29516443356141026,
+    0.716680854254931
+   ],
+   "quadratic_kappa": 0.3184885290148448,
+   "quadratic_kappa_ci": [
+    0.1596405228758169,
+    0.4646477473277613
+   ],
+   "MAE": 1.8416666666677777,
+   "MAE_ci": [
+    1.5250000000016386,
+    2.2251388888900134
+   ],
+   "exact_agreement": 0.1,
+   "exact_agreement_ci": [
+    0.03333333333333333,
+    0.18333333333333332
+   ],
+   "within_one": 0.35,
+   "within_one_ci": [
+    0.23333333333333334,
+    0.4666666666666667
+   ]
+  },
+  "inter_rater_quadratic_kappa": {
+   "rater_1~rater_2": 0.18893722809198243,
+   "rater_1~rater_3": 0.3699186991869917,
+   "rater_2~rater_3": 0.20144877543980666
+  },
+  "inter_rater_kappa_mean": 0.25343490090626025,
+  "BCI_vs_each_rater_kappa": {
+   "rater_1": 0.21529484029484025,
+   "rater_2": 0.41180489137860365,
+   "rater_3": 0.11759771850360679
+  }
+ },
+ "training_length": [
+  {
+   "model": "unet",
+   "epochs_run": 30,
+   "best_epoch": 26,
+   "best_val_mIoU": 0.5322759362006252,
+   "last_val_mIoU": 0.524766616701826,
+   "slope_last": -0.0014758923716882719,
+   "still_rising": false
+  },
+  {
+   "model": "unet_s43",
+   "epochs_run": 30,
+   "best_epoch": 18,
+   "best_val_mIoU": 0.5277331380470959,
+   "last_val_mIoU": 0.5092368595316737,
+   "slope_last": -0.000494268349668423,
+   "still_rising": false
+  },
+  {
+   "model": "unet_s44",
+   "epochs_run": 30,
+   "best_epoch": 26,
+   "best_val_mIoU": 0.5261194836764924,
+   "last_val_mIoU": 0.5220888264970222,
+   "slope_last": -0.0015531780344114376,
+   "still_rising": false
+  },
+  {
+   "model": "unetplusplus",
+   "epochs_run": 30,
+   "best_epoch": 25,
+   "best_val_mIoU": 0.529372937222608,
+   "last_val_mIoU": 0.5228869751969029,
+   "slope_last": -0.0016461341186722626,
+   "still_rising": false
+  },
+  {
+   "model": "unetplusplus_s43",
+   "epochs_run": 30,
+   "best_epoch": 25,
+   "best_val_mIoU": 0.5210349131784328,
+   "last_val_mIoU": 0.49809402620969645,
+   "slope_last": 0.0041945152451540535,
+   "still_rising": false
+  },
+  {
+   "model": "unetplusplus_s44",
+   "epochs_run": 30,
+   "best_epoch": 25,
+   "best_val_mIoU": 0.5267076578414965,
+   "last_val_mIoU": 0.5108180100790716,
+   "slope_last": 0.0004172637070889696,
+   "still_rising": false
+  }
+ ],
+ "postprocess_check": [
+  {
+   "min_component_px": 0,
+   "min_component_frac": 0.0,
+   "IoU_crack": 0.6714454991755033,
+   "IoU_spalling": 0.6054089501484975,
+   "IoU_corrosion_staining": 0.4106628791624173,
+   "mean_IoU": 0.5625057761621394
+  },
+  {
+   "min_component_px": 4,
+   "min_component_frac": 5e-06,
+   "IoU_crack": 0.6714439235332187,
+   "IoU_spalling": 0.6054079702857278,
+   "IoU_corrosion_staining": 0.41066548953827137,
+   "mean_IoU": 0.562505794452406
+  },
+  {
+   "min_component_px": 8,
+   "min_component_frac": 1e-05,
+   "IoU_crack": 0.671440402089276,
+   "IoU_spalling": 0.6054092197800821,
+   "IoU_corrosion_staining": 0.41067361091982396,
+   "mean_IoU": 0.5625077442630607
+  },
+  {
+   "min_component_px": 16,
+   "min_component_frac": 2e-05,
+   "IoU_crack": 0.6714562321018507,
+   "IoU_spalling": 0.605411444441649,
+   "IoU_corrosion_staining": 0.4106796761106151,
+   "mean_IoU": 0.5625157842180383
+  },
+  {
+   "min_component_px": 32,
+   "min_component_frac": 4e-05,
+   "IoU_crack": 0.6714614577602154,
+   "IoU_spalling": 0.6054151194993457,
+   "IoU_corrosion_staining": 0.4106775034824549,
+   "mean_IoU": 0.5625180269140054
+  },
+  {
+   "min_component_px": 64,
+   "min_component_frac": 8e-05,
+   "IoU_crack": 0.6713999942017221,
+   "IoU_spalling": 0.6054221338461567,
+   "IoU_corrosion_staining": 0.41078227314008264,
+   "mean_IoU": 0.5625348003959871
+  }
+ ],
+ "section_times": [
+  {
+   "section": "2 datasets",
+   "seconds": 5.5,
+   "minutes": 0.09,
+   "share": 0.016
+  },
+  {
+   "section": "3 SAM / crack labels",
+   "seconds": 3.7,
+   "minutes": 0.06,
+   "share": 0.011
+  },
+  {
+   "section": "4 loaders",
+   "seconds": 3.4,
+   "minutes": 0.06,
+   "share": 0.01
+  },
+  {
+   "section": "4.1 extra data",
+   "seconds": 0.0,
+   "minutes": 0.0,
+   "share": 0.0
+  },
+  {
+   "section": "5 training",
+   "seconds": 2.8,
+   "minutes": 0.05,
+   "share": 0.008
+  },
+  {
+   "section": "6 evaluation",
+   "seconds": 96.7,
+   "minutes": 1.61,
+   "share": 0.284
+  },
+  {
+   "section": "6 CIs",
+   "seconds": 0.8,
+   "minutes": 0.01,
+   "share": 0.002
+  },
+  {
+   "section": "6 seeds",
+   "seconds": 99.1,
+   "minutes": 1.65,
+   "share": 0.291
+  },
+  {
+   "section": "# CODEBRIM cracks against the human BOXES (no SAM ",
+   "seconds": 13.5,
+   "minutes": 0.23,
+   "share": 0.04
+  },
+  {
+   "section": "7 severity",
+   "seconds": 41.4,
+   "minutes": 0.69,
+   "share": 0.122
+  },
+  {
+   "section": "8 rating/BCI",
+   "seconds": 8.8,
+   "minutes": 0.15,
+   "share": 0.026
+  },
+  {
+   "section": "9.1 SDNET",
+   "seconds": 16.3,
+   "minutes": 0.27,
+   "share": 0.048
+  },
+  {
+   "section": "9.2 monotonicity",
+   "seconds": 20.1,
+   "minutes": 0.34,
+   "share": 0.059
+  },
+  {
+   "section": "9.3 weights",
+   "seconds": 0.2,
+   "minutes": 0.0,
+   "share": 0.001
+  },
+  {
+   "section": "9.4 cases",
+   "seconds": 2.6,
+   "minutes": 0.04,
+   "share": 0.008
+  },
+  {
+   "section": "9.5 inference time",
+   "seconds": 20.2,
+   "minutes": 0.34,
+   "share": 0.059
+  },
+  {
+   "section": "9.6 wall photos",
+   "seconds": 4.9,
+   "minutes": 0.08,
+   "share": 0.014
+  },
+  {
+   "section": "9.7 human study",
+   "seconds": 0.5,
+   "minutes": 0.01,
+   "share": 0.001
+  },
+  {
+   "section": "10 demo",
+   "seconds": 0.1,
+   "minutes": 0.0,
+   "share": 0.0
+  }
+ ],
+ "codebrim_box_eval": {
+  "n_images": 105,
+  "n_boxes": 262,
+  "reference": "human crack boxes from CODEBRIM (no SAM masks)",
+  "rule": "box found if predicted crack skeleton inside it >= frac x the box long side",
+  "box_recall_0.10": 0.4351145038167939,
+  "box_recall_0.10_ci": [
+   0.3247777777777778,
+   0.5482313587304716
+  ],
+  "box_recall_0.25": 0.40458015267175573,
+  "box_recall_0.25_ci": [
+   0.2948321554770318,
+   0.5193416245193611
+  ],
+  "box_recall_0.50": 0.33587786259541985,
+  "box_recall_0.50_ci": [
+   0.2375508868857226,
+   0.4363204192690619
+  ],
+  "pixel_precision": 0.8358676492322555,
+  "pixel_precision_ci": [
+   0.7554036074916443,
+   0.8911593746254346
+  ],
+  "f1_0.25": 0.5452473866626052
+ }
+}

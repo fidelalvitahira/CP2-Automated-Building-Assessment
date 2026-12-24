@@ -1,0 +1,30 @@
+{
+ "n_images": 105,
+ "n_boxes": 224,
+ "reference": "human crack boxes from CODEBRIM (no SAM masks)",
+ "rule": "box found if predicted crack skeleton inside it >= frac x the box long side",
+ "box_recall_0.10": 0.5446428571428571,
+ "box_recall_0.10_ci": [
+  0.4392498640162191,
+  0.6463365379636501
+ ],
+ "box_recall_0.25": 0.5133928571428571,
+ "box_recall_0.25_ci": [
+  0.41017441860465115,
+  0.6160150197628458
+ ],
+ "box_recall_0.50": 0.42410714285714285,
+ "box_recall_0.50_ci": [
+  0.3212313031576889,
+  0.5336061736770692
+ ],
+ "pixel_precision": 0.7115362706379451,
+ "pixel_precision_ci": [
+  0.6206636440929089,
+  0.7793544481277205
+ ],
+ "f1_0.25": 0.596438815371132,
+ "model": "unet",
+ "decision": "tuned",
+ "split": "val"
+}

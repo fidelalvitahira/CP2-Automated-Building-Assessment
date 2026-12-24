@@ -1,0 +1,17 @@
+{
+ "multi_defect_images": {
+  "n": 52,
+  "mean_abs_diff": 0.30332659601153833,
+  "max_abs_diff": 0.6938775509999999,
+  "spearman_rho": 0.9470940032855875,
+  "share_rounded_grade_changes": 0.3269230769230769
+ },
+ "all_images": {
+  "n": 1229,
+  "mean_abs_diff": 0.012833997552969888,
+  "max_abs_diff": 0.6938775509999999,
+  "spearman_rho": 0.9989258604024721,
+  "share_rounded_grade_changes": 0.013832384052074858
+ },
+ "note": "With one defect type both BCIs equal that rating, so all-image figures are inflated by construction."
+}

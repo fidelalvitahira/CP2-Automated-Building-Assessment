@@ -1,0 +1,24 @@
+- Run full_aug_bal_img768 (preset ext_img768; CODEBRIM crack labels: sam; crack decision: crack threshold t = 0.400 tuned on validation).
+- Selected model: unet (highest validation mIoU). Combined test mIoU 0.605 [95% CI 0.408–0.654].
+- CRACK500 (manual masks) crack IoU 0.579 [95% CI 0.568–0.589]; tolerant crack F1 (2 px) 0.782.
+- U-Net minus U-Net++ (Combined mIoU): +0.037 [95% CI +0.008, +0.075], p = 0.008 -> a statistically supported difference.
+- Across seeds (42,): Combined mIoU unet 0.605 ± 0.000; unetplusplus 0.568 ± 0.000.
+- unet: tuned crack threshold t = 0.400 (validation) changes test crack IoU on CRACK500 from 0.571 (argmax) to 0.579 and Combined mIoU from 0.602 to 0.605.
+- unetplusplus: tuned crack threshold t = 0.450 (validation) changes test crack IoU on CRACK500 from 0.576 (argmax) to 0.577 and Combined mIoU from 0.567 to 0.568.
+- Without the CODEBRIM crack class (doubtful SAM labels) the Combined mIoU of unet is 0.642 [95% CI 0.443–0.688] instead of 0.605 [95% CI 0.408–0.654].
+- LIMITATION: no hand-corrected CODEBRIM crack masks yet, so CODEBRIM crack scores only measure agreement with SAM.
+- Training length: best validation epoch 15–25 of 30; 0 of 2 models still improving over the last 5 epochs.
+- CODEBRIM cracks against the human boxes (no SAM): box recall 0.519 [0.391-0.634] of 262 boxes found (predicted crack along >= 25% of the box), pixel precision 0.746 [0.653-0.820], F1 0.612.
+- CODEBRIM scores are agreement with SAM pseudo-masks (not human masks): crack IoU 0.165 [95% CI 0.103–0.222] vs tolerant F1 0.306; the gap shows how much of the error is thin-crack misalignment against loose SAM crack masks.
+- SDNET2018 (fully external, all patches): image-level F1 0.617 [0.577–0.654], recall 0.536, AUC 0.675; 40% of uncracked patches have some false-positive pixels.
+- SDNET2018 patch score 'crack_pixel_ratio >= t' (threshold from training groups, test groups only): AUC 0.657, F1 0.565, recall 0.476, precision 0.694.
+- Weight sensitivity on the 52 multi-defect test images: mean |ΔBCI| 0.30, max 0.69, 33% change rounded grade (single-defect images cannot differ by construction).
+- Threshold stability: resampling the development set changes the rounded test grade of 4.0% of images on average (mean |ΔBCI| 0.04).
+- Monotonicity: crack BCI passes 95.5%; 100% of failures coincide with skeleton length shrinking under dilation (measurement artefact). Spalling/corrosion pass 100%.
+- Human validation (60 images, 3 raters): Spearman ρ 0.50 [0.24–0.68], quadratic κ 0.28, MAE 1.92 grades; inter-rater κ 0.25.
+- Ablation step 'aug_bal': Combined mIoU 0.593 ± 0.028; vs previous step +0.009 [-0.033, +0.059], p = 0.736.
+- Ablation step 'aug_bal_pseudo': Combined mIoU 0.583 ± 0.039; vs previous step -0.048 [-0.091, +0.020], p = 0.246.
+- Ablation step 'aug_bal_pseudo_refined': Combined mIoU 0.569 ± 0.000; vs previous step +0.031 [-0.003, +0.060], p = 0.074.
+- Ablation step 'aug_bal_pseudo_ignore': Combined mIoU 0.568 ± 0.054; vs previous step -0.060 [-0.113, +0.017], p = 0.29.
+- Run time: 2 datasets 0.0 min, 3 SAM / crack labels 0.1 min, 4 loaders 0.1 min, 4.1 extra data 0.0 min, 5 training 0.0 min, 6 evaluation 2.1 min, 6 CIs 0.0 min, 6 seeds 1.3 min, # CODEBRIM cracks against the human BOXES (no SAM  0.2 min, 7 severity 0.9 min, 8 rating/BCI 0.3 min, 9.1 SDNET 0.5 min, 9.2 monotonicity 0.3 min, 9.3 weights 0.0 min, 9.4 cases 0.0 min, 9.5 inference time 0.4 min, 9.6 wall photos 0.1 min, 9.7 human study 0.0 min, 10 demo 0.0 min (total 6 min).
+- LIMITATION: thresholds are percentiles of this study's predictions, so grades are relative; without a pixel-to-mm scale they cannot be mapped to code crack-width limits.

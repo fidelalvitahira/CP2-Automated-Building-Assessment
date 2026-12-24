@@ -1,0 +1,4 @@
+cls,sequences,severity_pass,rating_pass,BCI_pass,BCI_failures,BCI_failures_explained_by_length_shrink,R_crack_pass
+corrosion_staining,38,1.0,1.0,1.0,,,
+crack,1174,0.9931856899488927,1.0,0.954855195911414,53.0,1.0,0.954855195911414
+spalling,54,1.0,1.0,1.0,,,

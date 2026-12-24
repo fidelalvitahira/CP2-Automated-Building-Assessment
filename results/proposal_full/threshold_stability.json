@@ -1,0 +1,9 @@
+{
+ "n_boot": 200,
+ "mean_share_test_grade_changed": 0.039995931651749396,
+ "share_grade_changed_ci": [
+  0.01708706265256306,
+  0.08301464605370219
+ ],
+ "mean_abs_BCI_change": 0.04066459841299919
+}

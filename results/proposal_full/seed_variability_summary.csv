@@ -1,0 +1,13 @@
+test_set,model,decision,mIoU_defects,mIoU_defects_excl_crack,IoU_crack,IoU_spalling,IoU_corrosion_staining,tol_F1
+CODEBRIM,unet,argmax,0.419 ± 0.018,0.576 ± 0.027,0.104 ± 0.034,0.552 ± 0.031,0.600 ± 0.040,0.211 ± 0.063
+CODEBRIM,unetplusplus,argmax,0.419 ± 0.026,0.557 ± 0.041,0.143 ± 0.010,0.508 ± 0.035,0.606 ± 0.051,0.277 ± 0.016
+CRACK500,unet,argmax,0.582 ± 0.003,nan ± nan,0.582 ± 0.003,nan ± nan,nan ± nan,0.804 ± 0.003
+CRACK500,unetplusplus,argmax,0.587 ± 0.001,nan ± nan,0.587 ± 0.001,nan ± nan,nan ± nan,0.807 ± 0.001
+Combined,unet,argmax,0.566 ± 0.017,0.576 ± 0.026,0.545 ± 0.004,0.552 ± 0.031,0.599 ± 0.039,0.771 ± 0.005
+Combined,unetplusplus,argmax,0.554 ± 0.027,0.556 ± 0.041,0.550 ± 0.002,0.508 ± 0.035,0.605 ± 0.051,0.775 ± 0.002
+Combined (no CODEBRIM crack),unet,argmax,0.603 ± 0.021,0.613 ± 0.032,0.582 ± 0.003,0.613 ± 0.038,0.614 ± 0.040,0.804 ± 0.003
+Combined (no CODEBRIM crack),unetplusplus,argmax,0.590 ± 0.031,0.591 ± 0.047,0.587 ± 0.001,0.568 ± 0.041,0.615 ± 0.056,0.807 ± 0.001
+VALIDATION,unet,argmax,0.529 ± 0.003,0.502 ± 0.007,0.582 ± 0.004,0.590 ± 0.040,0.413 ± 0.035,0.791 ± 0.003
+VALIDATION,unetplusplus,argmax,0.526 ± 0.004,0.497 ± 0.007,0.582 ± 0.002,0.555 ± 0.021,0.439 ± 0.035,0.791 ± 0.002
+VALIDATION (no CODEBRIM crack),unet,argmax,0.567 ± 0.004,0.515 ± 0.008,0.673 ± 0.003,0.611 ± 0.042,0.419 ± 0.037,0.863 ± 0.002
+VALIDATION (no CODEBRIM crack),unetplusplus,argmax,0.565 ± 0.002,0.511 ± 0.004,0.674 ± 0.004,0.577 ± 0.023,0.445 ± 0.030,0.864 ± 0.004

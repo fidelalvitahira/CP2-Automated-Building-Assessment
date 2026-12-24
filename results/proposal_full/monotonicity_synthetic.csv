@@ -1,0 +1,5 @@
+test,severity_monotonic,rating_non_increasing,BCI_non_increasing,severity,rating
+crack wider,True,True,True,"[0.0055, 0.0166, 0.0221, 0.0276, 0.0331, 0.0387, 0.0442, 0.0497]","[4, 4, 4, 4, 4, 4, 4, 3]"
+crack longer,True,True,True,"[0.0497, 0.1326, 0.2154, 0.2983, 0.3812, 0.464, 0.5469, 0.6298]","[6, 6, 6, 5, 5, 5, 4, 4]"
+spalling larger,True,True,True,"[0.0012, 0.0192, 0.0588, 0.1197, 0.2025, 0.3064, 0.4325, 0.5795]","[6, 4, 3, 2, 1, 1, 0, 0]"
+corrosion larger,True,True,True,"[0.0012, 0.0192, 0.0588, 0.1197, 0.2025, 0.3064, 0.4325, 0.5795]","[4, 1, 0, 0, 0, 0, 0, 0]"

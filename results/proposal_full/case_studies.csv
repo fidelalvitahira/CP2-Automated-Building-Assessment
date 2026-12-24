@@ -1,0 +1,7 @@
+case,kind,image,crack_width_px,crack_length_px,crack_width_norm,crack_length_norm,crack_components,spalling_area_ratio,corrosion_area_ratio,R_crack_width,R_crack_length,R_crack,R_spalling,R_corrosion_staining,BCI_literature,BCI_equal,BCI_calculation
+1,no defect,data/CRACK500/pavement crack datasets/CRACK500/testcrop/20160222_164141_641_1081.jpg,0.0,0.0,0.0,0.0,0,0.0,0.0,7,7,7,7,7,7.0,7.0,no defect → 7
+2,crack only,data/CRACK500/pavement crack datasets/CRACK500/testcrop/20160222_080933_361_1.jpg,32.24903,498.01429,0.04392,0.67821,1,0.0,0.0,4,4,4,7,7,4.0,4.0,(0.45×4) / 0.45
+3,spalling only,project/cache/codebrim/images/image_0000261.jpg,0.0,0.0,0.0,0.0,0,0.03491,0.0,7,7,7,3,7,3.0,3.0,(0.29×3) / 0.29
+4,corrosion only,project/cache/codebrim/images/image_0000153.jpg,0.0,0.0,0.0,0.0,0,0.0,0.02932,7,7,7,7,0,0.0,0.0,(0.26×0) / 0.26
+5,mixed defects,data/CRACK500/pavement crack datasets/CRACK500/testcrop/20160329_115529_1921_361.jpg,52.49762,305.04877,0.07149,0.41543,4,0.00097,0.00427,2,5,2,6,2,3.1632653061,3.3333333333,(0.45×2 + 0.29×6 + 0.26×2) / 1.00
+6,most severe,data/CRACK500/pavement crack datasets/CRACK500/testcrop/20160328_154454_1921_721.jpg,92.34717,687.21024,0.12576,0.93587,1,0.0,0.0,0,2,0,7,7,0.0,0.0,(0.45×0) / 0.45

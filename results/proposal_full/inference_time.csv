@@ -1,0 +1,3 @@
+model,params_M,model_ms_mean,model_ms_std,pipeline_ms_mean,pipeline_ms_std,pipeline_fps,hardware,input
+unet,6.62938,5.608233998063952,0.4947611585732381,24.206499997526407,10.710695303507721,41.31121806548601,NVIDIA GeForce RTX 5080,512x512 model input; pipeline at <=1024 px
+unetplusplus,6.825156,7.2659199964255095,0.9532887597300118,26.76785000017844,11.886165402673381,37.35824879448046,NVIDIA GeForce RTX 5080,512x512 model input; pipeline at <=1024 px
