@@ -165,6 +165,7 @@ def hardware_info(device) -> dict:
 # ----------------------------------------------------------------------------------------------------------------------
 @dataclass
 class Context:
+    """Everything a pipeline step needs: the settings (cfg), the device, the data folder and the output folders."""
     cfg: dict
     device: object
     project_dir: Path

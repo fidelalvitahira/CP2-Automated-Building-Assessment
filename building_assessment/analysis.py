@@ -231,7 +231,8 @@ def sdnet_evaluation(ctx: Context, predictor, sd_df) -> tuple[dict, pd.DataFrame
     summary['image_level_scores'] = dict(calibration_pool=f'{len(calib)} balanced patches from training groups',
                                          report_pool=f'{len(rep)} balanced patches from test groups', rules=rules)
     best = scores_tab[(scores_tab.surface == 'all') & scores_tab.threshold.notna()].sort_values('auc', ascending=False)
-    summary['image_level_scores']['best_by_auc'] = best.iloc[0][['rule', 'auc', 'f1', 'recall', 'precision']].to_dict() if len(best) else None
+    top = best.iloc[0][['rule', 'auc', 'f1', 'recall', 'precision']].to_dict() if len(best) else None
+    summary['image_level_scores']['best_by_auc'] = top
     return summary, ext, supp, scores_tab
 
 

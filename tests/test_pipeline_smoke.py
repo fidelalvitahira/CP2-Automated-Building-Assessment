@@ -94,7 +94,8 @@ def synth_sdnet(root: Path, n=48, seed=3):
             cv2.line(img, (5, int(rng.integers(5, 60))), (60, int(rng.integers(5, 60))), (40, 40, 40), 2)
         p = d / f'{i // 6:03d}-{i}.jpg'
         write_rgb(p, img)
-        rows.append(dict(image=str(p), cracked=cracked, surface=s, group=f'{s}_{i // 6:03d}', split='test' if (i // 6) % 4 == 0 else 'train'))
+        split = 'test' if (i // 6) % 4 == 0 else 'train'
+        rows.append(dict(image=str(p), cracked=cracked, surface=s, group=f'{s}_{i // 6:03d}', split=split))
     return pd.DataFrame(rows)
 
 
@@ -231,7 +232,8 @@ def main():
     assert (t.pipeline_ms_mean > 0).all()
 
     # figures render without error
-    viz.iou_with_ci(ctx, pd.concat([metrics.bootstrap_ci(per_img[(a, 'Combined', 'argmax')], n_boot=50).assign(model=a, test_set='Combined') for a in ARCHS]))
+    cis = [metrics.bootstrap_ci(per_img[(a, 'Combined', 'argmax')], n_boot=50).assign(model=a, test_set='Combined') for a in ARCHS]
+    viz.iou_with_ci(ctx, pd.concat(cis))
     viz.case_figure(ctx, analysis.pick_cases(ta) or {'x': ta.image.iloc[0]}, lambda im: pred(im), th)
 
     # blind human-rating study round trip with simulated raters
